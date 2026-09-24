@@ -1,0 +1,13 @@
+{
+  "name": "GAM7 Lab",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "containerEnv": {
+    "GAMCFGDIR": "/workspaces/.gamconfig"
+  },
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y xz-utils && curl -sSL https://git.io/gam-install -o /tmp/gam-install.sh && bash /tmp/gam-install.sh -l && sudo ln -sf \"$HOME/bin/gam7/gam\" /usr/local/bin/gam && sudo mkdir -p \"$GAMCFGDIR\" && sudo chown \"$(id -u):$(id -g)\" \"$GAMCFGDIR\"",
+  "customizations": {
+    "vscode": {
+      "extensions": ["mechatroner.rainbow-csv"]
+    }
+  }
+}
