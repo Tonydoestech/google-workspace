@@ -1,13 +1,36 @@
+// For format details, see https://aka.ms/devcontainer.json. For config options, see the
+// README at: https://github.com/devcontainers/templates/tree/main/src/python
 {
-  "name": "GAM7 Lab",
-  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
-  "containerEnv": {
-    "GAMCFGDIR": "/workspaces/.gamconfig"
-  },
-  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y xz-utils && curl -sSL https://git.io/gam-install -o /tmp/gam-install.sh && bash /tmp/gam-install.sh -l && sudo ln -sf \"$HOME/bin/gam7/gam\" /usr/local/bin/gam && sudo mkdir -p \"$GAMCFGDIR\" && sudo chown \"$(id -u):$(id -g)\" \"$GAMCFGDIR\"",
-  "customizations": {
-    "vscode": {
-      "extensions": ["mechatroner.rainbow-csv"]
-    }
-  }
+	"name": "GAM7 Lab",
+	// Python 3 on Debian Linux (trixie)
+	"image": "mcr.microsoft.com/devcontainers/python:3-3.14-trixie",
+	"features": {},
+
+	// Use 'forwardPorts' to make a list of ports inside the container available locally.
+	"forwardPorts": [],
+
+	// Runs once when the container is created: Git LFS + GAM7 install
+	"postCreateCommand": "sudo apt-get update && sudo apt-get install -y git-lfs xz-utils && git lfs install && curl -fsSL https://git.io/gam-install | bash -s -- -l && sudo ln -sf $HOME/bin/gam7/gam /usr/local/bin/gam",
+
+	// Runs every start: make sure the GAM config folder exists (outside the repo, never committed)
+	"postStartCommand": "sudo mkdir -p $GAMCFGDIR && sudo chown $(whoami) $GAMCFGDIR",
+
+	"containerEnv": {
+		"GAMCFGDIR": "/workspaces/.gamconfig"
+	},
+
+	// Configure tool-specific properties.
+	"customizations": {
+		// Configure properties specific to VS Code.
+		"vscode": {
+			// Add the IDs of extensions you want installed when the container is created in the array below.
+			"extensions": [
+				"ms-python.python",
+				"ms-python.vscode-pylance",
+				"mechatroner.rainbow-csv"
+			]
+		}
+	}
+	// Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
+	//"remoteUser": "root"
 }
